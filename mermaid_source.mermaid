@@ -1,0 +1,43 @@
+<!-- This content will not appear in the rendered Markdown -->
+Voorbeeld ERD:
+```mermaid
+---
+config:
+  look: neo
+  theme: neutral
+  layout: elk
+---
+erDiagram
+	direction TB
+	Book {
+		String title  ""  
+	}
+	Author {
+		String name "" 
+
+	}
+	Book }o--o|Author:" "
+```
+
+Voorbeeld Schema:
+```mermaid
+---
+config:
+  look: neo
+  theme: neutral
+  layout: elk
+---
+classDiagram
+
+    class Book {
+	    title: String
+	    author: Author
+    }
+    class Author {
+	    name: String
+	    books: [Book]
+    }
+
+    Book --> Author
+    Author --> Book
+```
